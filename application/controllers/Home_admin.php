@@ -1432,6 +1432,7 @@ class Home_admin extends CI_Controller {
 		$this->cek_sess();
 
 		$data['page']="Halaman Cetak Laporan";
+		$data['list_opd'] = $this->admin_model->get_opd();
 
 		$this->load->view('admin/header_admin',$data);
 		$this->load->view('admin/cetak_laporan_admin_page');
@@ -1439,83 +1440,129 @@ class Home_admin extends CI_Controller {
 
 	}
 
-	public function laporan_perubahan_kondisi_fisik_barang()
+	public function laporan_perubahan_kondisi_fisik_barang($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '4056M');
-		$data['data_kondisi']=$this->admin_model->get_perubahan_fisik_barang('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+
+		$data['data_kondisi']=$this->admin_model->get_perubahan_fisik_barang($kib,$lokasi_cookies,$date_cookies)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_form_kondisi_barang',$data);	
 	}
 
-	public function laporan_barang_tidak_ditemukan()
+	public function laporan_barang_tidak_ditemukan($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
-		$data['data_barang']=$this->admin_model->get_data_tidak_ditemukan('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+
+		$data['data_barang']=$this->admin_model->get_data_tidak_ditemukan($kib,$lokasi_cookies,$date_cookies)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_barang_tidak_ditemukan',$data);
 	}
 
-	public function laporan_barang_hilang()
+	public function laporan_barang_hilang($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
-		$data['data_barang']=$this->admin_model->get_data_hilang('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+
+		$data['data_barang']=$this->admin_model->get_data_hilang($kib,$lokasi_cookies,$date_cookies)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_barang_hilang',$data);
 	}
 
-	public function laporan_perubahan_data_barang()
+	public function laporan_perubahan_data_barang($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
-		$data['data_barang']=$this->admin_model->get_perubahan_data_barang('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+
+		$data['data_barang']=$this->admin_model->get_perubahan_data_barang($kib,$lokasi_cookies,$date_cookies)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_perubahan_data_barang',$data);
 	}
 
-	public function laporan_belum_dikapt_diketahui_induk()
+	public function laporan_belum_dikapt_diketahui_induk($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
-		$data['data_barang']=$this->admin_model->get_belum_kapt_ada_induk('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+		
+		$data['data_barang']=$this->admin_model->get_belum_kapt_ada_induk($kib,$lokasi_cookies,$date_cookies)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_belum_kapt_diketahui',$data);
 	}
 
-	public function laporan_belum_dikapt_tidak_diketahui_induk()
+	public function laporan_belum_dikapt_tidak_diketahui_induk($kib)
 	{
 		$this->cek_sess();
 		// ini_set('memory_limit', '2048M');
 		// $data['data_barang']=$this->admin_model->get_belum_kapt_ada_induk('1.3.2')->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_belum_kapt_tidak_diketahui_induk');
 	}
 
-	public function laporan_data_tercatat_ganda()
+	public function laporan_data_tercatat_ganda($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
-		$data['data_barang']=$this->admin_model->get_data_ganda('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+
+		$data['data_barang']=$this->admin_model->get_data_ganda($kib,$lokasi_cookies,$date_cookies)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_barang_ganda',$data);
 	}
 
-	public function laporan_data_digunakan_pihak_lain()
+	public function laporan_data_digunakan_pihak_lain($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
 		// $data['data_barang']=$this->admin_model->get_data_ganda('1.3.2')->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
-		$this->load->view('admin/laporan_admin/cetak_barang_digunakan_instansi_lain');
+		$this->load->view('admin/laporan_admin/cetak_barang_digunakan_instansi_lain',$data);
 	}
 
-	public function laporan_data_digunakan_pegawai_pemda()
+	public function laporan_data_digunakan_pegawai_pemda($kib)
 	{
 		$this->cek_sess();
 		ini_set('memory_limit', '2048M');
-		$data['data_barang']=$this->admin_model->get_data_dipakai_pegawai('1.3.2')->result();
+
+		$lokasi_cookies = $this->input->cookie('lokasi_select', TRUE); 
+		$date_cookies = $this->input->cookie('tanggal_select', TRUE); 
+
+		$data['data_barang']=$this->admin_model->get_data_dipakai_pegawai($kib)->result();
+		$data['kib_apa'] = $kib;
+		$data['kepala_dinas'] = $this->admin_model->get_legalitas()->row();
 
 		$this->load->view('admin/laporan_admin/cetak_barang_digunakan_pegawai',$data);
 	}

@@ -567,12 +567,13 @@ class Admin_model extends CI_Model{
    }
 
    public function get_opd() {
-    $db_simbada=$this->load->database('simbada',TRUE);
+        $db_simbada=$this->load->database('simbada',TRUE);
 
         $db_simbada->select('nomor_unit,unit');
         $db_simbada->from('kamus_lokasi');
         $db_simbada->where('kode_binprog <>','');
         $db_simbada->group_by('kode_binprog');
+        $db_simbada->order_by('unit');
         return $db_simbada->get()->result();
    }
 
@@ -767,56 +768,98 @@ class Admin_model extends CI_Model{
         return $this->db->get_where('kamus_lokasi',array('kode_binprog !=' => ''));
     }
 
+
     public function pb_verif($nomor_lokasi)
     {   
 
-                $this->db->select('*');
-                $this->db->from('pengguna');
-                $this->db->like('nomor_lokasi', $nomor_lokasi);
-                $this->db->where_not_in('fungsi', array('Penyelia','Admin'));
-                return $this->db->get();
+        $this->db->select('*');
+        $this->db->from('pengguna');
+        $this->db->like('nomor_lokasi', $nomor_lokasi);
+        $this->db->where_not_in('fungsi', array('Penyelia','Admin'));
+        return $this->db->get();
+    }
+
+    public function get_legalitas()
+    {
+        $this->db->select('*');
+        $this->db->from('pengguna');
+        $this->db->like('nomor_lokasi', '13.30.001301');
+        $this->db->limit(1);
+        return $this->db->get();
     }
 
 
-    public function get_perubahan_fisik_barang($kib)
+    public function get_perubahan_fisik_barang($kib,$lokasi_cookies,$date_cookies)
     {
-        $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register  where a.kode108_baru like '%".$kib."%' and a.status = '2' and a.kondisi <> c.kondisi_barang");
+        if($lokasi_cookies == 'all') {
+            $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register  where a.kode108_baru like '%".$kib."%' and a.status = '2' and a.kondisi <> c.kondisi_barang");
+        } else {
+            $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register  where a.kode108_baru like '%".$kib."%' and a.status = '2' and a.kondisi <> c.kondisi_barang and b.nomor_unit = '".$lokasi_cookies."' and c.created_date <= '".$date_cookies."-12-31'");
+        }
         
         return $query;
     }
 
-    public function get_data_tidak_ditemukan($kib)
+    public function get_data_tidak_ditemukan($kib,$lokasi_cookies,$date_cookies)
     {
-        $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register,c.keterangan as ket_baru from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register where a.kode108_baru like '%".$kib."%' and a.status = '2' and c.keberadaan_barang = 'Tidak Diketemukan' group by c.register");
+
+        if($lokasi_cookies == 'all') {
+            $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register,c.keterangan as ket_baru from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register where a.kode108_baru like '%".$kib."%' and a.status = '2' and c.keberadaan_barang = 'Tidak Diketemukan' group by c.register");
+        } else {
+            $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register,c.keterangan,c.created_date as ket_baru from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register where a.kode108_baru like '%".$kib."%' and a.status = '2' and c.keberadaan_barang = 'Tidak Diketemukan' and b.nomor_unit = '".$lokasi_cookies."' and c.created_date <= '".$date_cookies."-12-31' group by c.register");
+        }
         
         return $query;
     }
 
-    public function get_perubahan_data_barang($kib)
+    public function get_perubahan_data_barang($kib,$lokasi_cookies,$date_cookies)
     {
-        $query = $this->db->query("SELECT a.kode108_baru,a.nama_barang as name_awal,a.register,a.merk_alamat,a.tipe as tipe_awal,a.satuan,a.harga_baru,b.kode_barang,b.nama_barang as name_baru,b.spesifikasi_barang_merk,b.register,b.tipe as tipe_baru,b.keterangan,b.lainnya,c.unit,c.lokasi from data_kib a inner join register_isi b on a.register=b.register INNER JOIN kamus_lokasi c on a.nomor_lokasi=c.nomor_lokasi inner join register_status d on a.register=d.is_register where a.kode108_baru like '%".$kib."%' and a.status = 2 and (d.is_kode_barang=1 or d.is_nama_barang=1 or d.is_spesifikasi_barang_merk=1 or d.is_tipe=1) GROUP BY b.register");
+        
+        if($lokasi_cookies == 'all') {
+
+            $query = $this->db->query("SELECT a.kode108_baru,a.nama_barang as name_awal,a.register,a.merk_alamat,a.tipe as tipe_awal,a.satuan,a.harga_baru,b.kode_barang,b.nama_barang as name_baru,b.spesifikasi_barang_merk,b.register,b.tipe as tipe_baru,b.keterangan,b.lainnya,c.unit,c.lokasi from data_kib a inner join register_isi b on a.register=b.register INNER JOIN kamus_lokasi c on a.nomor_lokasi=c.nomor_lokasi inner join register_status d on a.register=d.is_register where a.kode108_baru like '%".$kib."%' and a.status = 2 and (d.is_kode_barang=1 or d.is_nama_barang=1 or d.is_spesifikasi_barang_merk=1 or d.is_tipe=1) GROUP BY b.register");
+            
+        } else {
+            $query = $this->db->query("SELECT a.kode108_baru,a.nama_barang as name_awal,a.register,a.merk_alamat,a.tipe as tipe_awal,a.satuan,a.harga_baru,b.kode_barang,b.nama_barang as name_baru,b.spesifikasi_barang_merk,b.register,b.tipe as tipe_baru,b.keterangan,b.lainnya,c.unit,c.lokasi from data_kib a inner join register_isi b on a.register=b.register INNER JOIN kamus_lokasi c on a.nomor_lokasi=c.nomor_lokasi inner join register_status d on a.register=d.is_register where a.kode108_baru like '%".$kib."%' and a.status = 2 and c.nomor_unit = '".$lokasi_cookies."' and b.created_date <= '".$date_cookies."-12-31' and (d.is_kode_barang=1 or d.is_nama_barang=1 or d.is_spesifikasi_barang_merk=1 or d.is_tipe=1) GROUP BY b.register");
+        }
 
         return $query;
     
     }
 
-    public function get_data_hilang($kib)
+    public function get_data_hilang($kib,$lokasi_cookies,$date_cookies)
     {
-        $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register,c.keterangan as ket_baru from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register where a.kode108_baru like '%".$kib."%' and a.status = '2' and c.keberadaan_barang = 'Hilang' group by c.register");
+        
+        if($lokasi_cookies == 'all') {
+            $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register,c.keterangan as ket_baru from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register where a.kode108_baru like '%".$kib."%' and a.status = '2' and c.keberadaan_barang = 'Hilang' group by c.register");
+        } else {
+            $query = $this->db->query("SELECT a.*,b.unit,b.lokasi,c.kondisi_barang,c.register,c.keterangan as ket_baru from data_kib a join kamus_lokasi b on a.nomor_lokasi=b.nomor_lokasi inner join register_isi c on a.register=c.register where a.kode108_baru like '%".$kib."%' and a.status = '2' and c.keberadaan_barang = 'Hilang' group by c.register and b.nomor_unit = '".$lokasi_cookies."' and c.created_date <= '".$date_cookies."-12-31'");
+        }
+        return $query;
+    }
+
+    public function get_belum_kapt_ada_induk($kib,$lokasi_cookies,$date_cookies)
+    {
+        
+        if($lokasi_cookies == 'all') {
+
+            $query = $this->db->query("SELECT b.unit,b.lokasi,a.register,a.kode_barang,a.nama_barang,a.spesifikasi_barang_merk,a.tipe,a.satuan,a.nilai_perolehan,a.merupakan_anak,c.kode108_baru,c.nomor_lokasi,c.nama_barang as name_anak,c.merk_alamat as merk_anak,c.tipe as tipe_anak,a.keterangan FROM `register_isi` a inner join kamus_lokasi b on a.nomor_lokasi_awal=b.nomor_lokasi inner join data_kib c on a.merupakan_anak=c.register where a.kode_barang_lama like '%".$kib."%' and c.status = '2' and a.register <> a.merupakan_anak");
+        } else {
+            $query = $this->db->query("SELECT b.unit,b.lokasi,a.register,a.kode_barang,a.nama_barang,a.spesifikasi_barang_merk,a.tipe,a.satuan,a.nilai_perolehan,a.merupakan_anak,c.kode108_baru,c.nomor_lokasi,c.nama_barang as name_anak,c.merk_alamat as merk_anak,c.tipe as tipe_anak,a.keterangan FROM `register_isi` a inner join kamus_lokasi b on a.nomor_lokasi_awal=b.nomor_lokasi inner join data_kib c on a.merupakan_anak=c.register where a.kode_barang_lama like '%".$kib."%' and c.status = '2' and a.register <> a.merupakan_anak and b.nomor_unit = '".$lokasi_cookies."' and a.created_date <= '".$date_cookies."-12-31'");
+        }
 
         return $query;
     }
 
-    public function get_belum_kapt_ada_induk($kib)
+    public function get_data_ganda($kib,$lokasi_cookies,$date_cookies)
     {
-        $query = $this->db->query("SELECT b.unit,b.lokasi,a.register,a.kode_barang,a.nama_barang,a.spesifikasi_barang_merk,a.tipe,a.satuan,a.nilai_perolehan,a.merupakan_anak,c.kode108_baru,c.nomor_lokasi,c.nama_barang as name_anak,c.merk_alamat as merk_anak,c.tipe as tipe_anak,a.keterangan FROM `register_isi` a inner join kamus_lokasi b on a.nomor_lokasi_awal=b.nomor_lokasi inner join data_kib c on a.merupakan_anak=c.register where a.kode_barang_lama like '%".$kib."%' and c.status = '2' and a.register <> a.merupakan_anak");
+        if($lokasi_cookies == 'all') {
 
-        return $query;
-    }
-
-    public function get_data_ganda($kib)
-    {
-        $query = $this->db->query("SELECT b.unit,b.lokasi,a.register,a.kode_barang,a.nama_barang,a.spesifikasi_barang_merk,a.tipe,a.satuan,a.nilai_perolehan,a.register_ganda,c.kode108_baru,c.nomor_lokasi,c.nama_barang as name_anak,c.merk_alamat as merk_anak,c.tipe as tipe_anak,c.satuan as satuan_anak,c.harga_baru,c.tahun_pengadaan,d.nama_kepala,a.keterangan FROM `register_isi` a inner join kamus_lokasi b on a.nomor_lokasi_awal=b.nomor_lokasi inner join data_kib c on a.register_ganda=c.register inner join pengguna d on left(c.nomor_lokasi,11) = d.nomor_lokasi where a.register <> a.register_ganda and c.`status` = '2' and a.kode_barang_lama like '%".$kib."%' GROUP BY a.register");
+            $query = $this->db->query("SELECT b.unit,b.lokasi,a.register,a.kode_barang,a.nama_barang,a.spesifikasi_barang_merk,a.tipe,a.satuan,a.nilai_perolehan,a.register_ganda,c.kode108_baru,c.nomor_lokasi,c.nama_barang as name_anak,c.merk_alamat as merk_anak,c.tipe as tipe_anak,c.satuan as satuan_anak,c.harga_baru,c.tahun_pengadaan,d.nama_kepala,a.keterangan FROM `register_isi` a inner join kamus_lokasi b on a.nomor_lokasi_awal=b.nomor_lokasi inner join data_kib c on a.register_ganda=c.register inner join pengguna d on left(c.nomor_lokasi,11) = d.nomor_lokasi where a.register <> a.register_ganda and c.`status` = '2' and a.kode_barang_lama like '%".$kib."%' GROUP BY a.register");
+        } else {
+            $query = $this->db->query("SELECT b.unit,b.lokasi,a.register,a.kode_barang,a.nama_barang,a.spesifikasi_barang_merk,a.tipe,a.satuan,a.nilai_perolehan,a.register_ganda,c.kode108_baru,c.nomor_lokasi,c.nama_barang as name_anak,c.merk_alamat as merk_anak,c.tipe as tipe_anak,c.satuan as satuan_anak,c.harga_baru,c.tahun_pengadaan,d.nama_kepala,a.keterangan FROM `register_isi` a inner join kamus_lokasi b on a.nomor_lokasi_awal=b.nomor_lokasi inner join data_kib c on a.register_ganda=c.register inner join pengguna d on left(c.nomor_lokasi,11) = d.nomor_lokasi where a.register <> a.register_ganda and c.`status` = '2' and a.kode_barang_lama like '%".$kib."%' GROUP BY a.register and b.nomor_unit = '".$lokasi_cookies."' and a.created_date <= '".$date_cookies."-12-31'");
+        }
+            
 
         return $query;
     }

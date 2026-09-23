@@ -65,6 +65,12 @@
         $('.select_pangkat').select2({
           width: 'resolve'
         });
+        $('#lokasi_select').select2({
+          width: 'resolve'
+        });
+        $('#tanggal_select').select2({
+          width: 'resolve'
+        });
 
   });
 
@@ -135,6 +141,70 @@
         options: pieOptions      
         });
 
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var accordion = document.getElementById("accordion");
+        var btnTampilkan = document.getElementById("btn_tampilkan");
+        var tanggalSelect = document.getElementById("tanggal_select");
+        var lokasiSelect = document.getElementById("lokasi_select");
+        var dataTerpilih = document.getElementById("data_terpilih");
+
+
+        // Fungsi untuk membuat cookie
+        function setCookie(name, value, days) {
+            var expires = "";
+            if (days) {
+                var date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+        }
+
+        if(btnTampilkan) {
+            btnTampilkan.addEventListener("click", function() {
+                if (tanggalSelect && tanggalSelect.value !== "" && lokasiSelect && lokasiSelect.value !== "") {
+                    if(accordion) {
+                        accordion.style.pointerEvents = "auto";
+                        accordion.style.opacity = "1";
+                    }
+                    
+                    // Set cookie untuk lokasi_select dan tanggal_select (berlaku 1 hari)
+                    setCookie("lokasi_select", lokasiSelect.value, 1);
+                    setCookie("tanggal_select", tanggalSelect.value, 1);
+
+                    // Update input data_terpilih
+                    var opdText = lokasiSelect.options[lokasiSelect.selectedIndex].text;
+                    if(dataTerpilih) {
+                        dataTerpilih.value = "OPD: " + opdText + " | Tahun Inventarisasi : " + tanggalSelect.value;
+                    }
+
+                    const Toast = Swal.mixin({
+                      toast: true,
+                      position: 'center',
+                      showConfirmButton: false,
+                      timer: 3000
+                    });
+                      Toast.fire({
+                        type: 'success',
+                        title: 'Berhasil Set Perangkat Daerah dan Tanggal!'
+                    })
+
+                } else {
+                    const Toast = Swal.mixin({
+                      toast: true,
+                      position: 'center',
+                      showConfirmButton: false,
+                      timer: 3000
+                    });
+                      Toast.fire({
+                        type: 'error',
+                        title: 'Oops!! Isi Perangkat Daerah dan Tanggal Laporan Terlebih Dahulu.'
+                    })
+                }
+            });
+        }
     });
 
     function klik_detail_penyelia(nip) {

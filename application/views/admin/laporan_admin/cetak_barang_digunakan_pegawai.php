@@ -176,40 +176,24 @@ function tgl_indo($tanggal){
     </tr>
     <tr>
         <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;">PEJABAT PENATAUSAHAAN PENGGUNA BARANG KOTA SURABAYA</td>
+        <td style="text-align: center; vertical-align: middle;">PEJABAT PENATAUSAHAAN PENGGUNA BARANG <br>KOTA SURABAYA</td>
     </tr>
     <tr>
         <td colspan="13"></td>
-        <td><br><br></td>
+        <td></td>
     </tr>
     <tr>
         <td colspan="13"></td>
-        <td><br><br></td>
+        <td style="text-align: center; vertical-align: middle;"><img src="<?php echo base_url()."ini_assets/spesimen/".$kepala_dinas->nip_kepala.".png";?>" alt="Spesimen" srcset="" style="width: 50%; height: 50%; object-fit: cover;"></td>
     </tr>
     <tr>
         <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"></td>
+        <td style="text-align: center; vertical-align: middle;"><b><u><?php echo $kepala_dinas->nama_kepala?></u></b></td>
     </tr>
     <tr>
         <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"></td>
+        <td style="text-align: center; vertical-align: middle;"><b>NIP. <?php echo $kepala_dinas->nip_kepala?></b></td>
     </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"></td>
-    </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"><b><u>SYAMSUL HARIADI, ST. MT</u></b></td>
-    </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"><b>Pembina Tingkat I</b></td>
-    </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"><b>NIP. 197211032001121003</b></td>
-    </tr>   
 </table>
     
 </body>
