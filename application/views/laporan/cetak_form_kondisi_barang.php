@@ -70,7 +70,7 @@ function tgl_indo($tanggal){
 <center>
     <h5>
         <b>
-            <p class="ex2">LEMBAR HASIL INVENTARISASI (LHI)</p>
+            <p class="ex2">LEMBAR HASIL INVENTARISASI (LHI) TAHUN <?php echo $_COOKIE['tanggal_select'];?></p>
             <p class="ex2">REKAPITULASI BMD TERJADI PERUBAHAN KONDISI FISIK BARANG</p>
             <p class="ex2">BMD BERUPA <?php if ($kib_apa == '1.3.1') { 
                                     echo "ASET TETAP TANAH";

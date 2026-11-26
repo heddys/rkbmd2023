@@ -52,7 +52,7 @@ function tgl_indo($tanggal){
 <center>
     <h5>
         <b>
-            <p class="ex2">LEMBAR HASIL INVENTARISASI (LHI)</p>
+            <p class="ex2">LEMBAR HASIL INVENTARISASI (LHI) TAHUN <?php echo $_COOKIE['tanggal_select']?></p>
             <p class="ex2">REKAPITULASI BMD BELUM DIKAPITALISASI DAN TIDAK DIKETAHUI DATA AWAL/DATA INDUKNYA</p>
             <p class="ex2">BMD BERUPA <?php if ($kib_apa == '1.3.1') { 
                                     echo "ASET TETAP TANAH";
@@ -150,18 +150,33 @@ function tgl_indo($tanggal){
         <td colspan="13"></td>
         <td></td>
     </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"><img src="<?php echo base_url()."ini_assets/spesimen/".$kepala_dinas->nip_kepala.".png";?>" alt="Spesimen" srcset="" style="width: 50%; height: 50%; object-fit: cover;"></td>
-    </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"><b><u><?php echo $kepala_dinas->nama_kepala?></u></b></td>
-    </tr>
-    <tr>
-        <td colspan="13"></td>
-        <td style="text-align: center; vertical-align: middle;"><b>NIP. <?php echo $kepala_dinas->nip_kepala?></b></td>
-    </tr>
+    <?php if ($_COOKIE['tanggal_select'] == '2022') {?>
+            <tr>
+                <td colspan="13"></td>
+                <td style="text-align: center; vertical-align: middle;"><img src="<?php echo base_url()."ini_assets/spesimen/196910171993032006.png";?>" alt="Spesimen" srcset="" style="width: 50%; height: 50%; object-fit: cover;"></td>
+            </tr>
+            <tr>
+                <td colspan="13"></td>
+                <td style="text-align: center; vertical-align: middle;"><b><u>Ira Tursilowati, SH, MH</u></b></td>
+            </tr>
+            <tr>
+                <td colspan="13"></td>
+                <td style="text-align: center; vertical-align: middle;"><b>NIP. 196910171993032006</b></td>
+            </tr>
+        <?php } else { ?>
+            <tr>
+                <td colspan="13"></td>
+                <td style="text-align: center; vertical-align: middle;"><img src="<?php echo base_url()."ini_assets/spesimen/".$kepala_dinas->nip_kepala.".png";?>" alt="Spesimen" srcset="" style="width: 50%; height: 50%; object-fit: cover;"></td>
+            </tr>
+            <tr>
+                <td colspan="13"></td>
+                <td style="text-align: center; vertical-align: middle;"><b><u><?php echo $kepala_dinas->nama_kepala?></u></b></td>
+            </tr>
+            <tr>
+                <td colspan="13"></td>
+                <td style="text-align: center; vertical-align: middle;"><b>NIP. <?php echo $kepala_dinas->nip_kepala?></b></td>
+            </tr>
+        <?php } ?>
 </table>
     
 </body>
